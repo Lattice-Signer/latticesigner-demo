@@ -16,13 +16,12 @@ and the resources a post-quantum signature costs.
 ## Status and current limitations
 
 - Type check, lint, unit tests and the web bundle pass.
-- **The end-to-end flow has not been run**, neither from the command line nor in a
-  browser. It needs the `pq-account` Wasm, which only `stellar-cli` 30 can build,
-  and that was not available on the development machine. No account has been
-  deployed and no payment submitted.
-- The opt-in `testnet` CI job (run the `ci` workflow manually with `testnet`
-  ticked) builds the Wasm with `stellar/stellar-cli@v30.0.1` and runs
-  `npm run demo`. It has not been run yet.
+- **Run end to end on testnet** on 2026-12-08 ([CI run](https://github.com/Lattice-Signer/latticesigner-demo/actions/runs/48034233906)): deployed
+  [`pq-account`](https://stellar.expert/explorer/testnet/contract/CDS6OFPYXWWGJANQKE23EOX7KBMGJGMNMP7V6PUNT5LXRGUREPXTYX4O), added an
+  ML-DSA-44 signer and [paid with its signature](https://stellar.expert/explorer/testnet/tx/80b14c8fb467038650b63ca08d8af8942135d739ba1d03813ead5f95838e6b7d).
+  That payment used 2,615,133 instructions with a resource fee of 20,740 stroops.
+- Run it again from the `ci` workflow with `testnet` ticked.
+- **Not tried:** the web page in a browser.
 - Native XLM only, one account type (`pq-account`).
 
 ## Install
