@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lattice Signer testnet demo</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+      pre { background: #f4f4f4; padding: 1rem; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+      button { font-size: 1rem; padding: 0.5rem 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Lattice Signer: post-quantum account on testnet</h1>
+    <p>
+      Creates throwaway keys in this page, deploys a <code>pq-account</code>, funds it with test XLM,
+      adds an ML-DSA signer and pays from the account with it. Keys live only in memory and are lost on
+      reload. Test network only; the code is not audited.
+    </p>
+    <button id="run" type="button">Run demo</button>
+    <pre id="log" aria-live="polite"></pre>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>
