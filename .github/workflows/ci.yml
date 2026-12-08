@@ -1,0 +1,69 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      testnet:
+        description: Run the live testnet demo
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: latticesigner-demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: latticesigner-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: Lattice-Signer/latticesigner-sdk
+          path: latticesigner-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: latticesigner-sdk
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build:web
+
+  testnet:
+    if: github.event_name == 'workflow_dispatch' && inputs.testnet
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: latticesigner-demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: latticesigner-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: Lattice-Signer/latticesigner-sdk
+          path: latticesigner-sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: Lattice-Signer/latticesigner-contract
+          path: latticesigner-contract
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: rustup target add wasm32v1-none
+      - uses: stellar/stellar-cli@v30.0.1
+      - run: bash scripts/build-wasm.sh
+        working-directory: latticesigner-contract
+      - run: npm ci
+        working-directory: latticesigner-sdk
+      - run: npm ci
+      - run: npm run demo
