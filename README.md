@@ -1,5 +1,7 @@
 # latticesigner-demo
 
+**Documentation:** <https://joseph-6.gitbook.io/lattice-signer-documentation/>
+
 A runnable walk-through of a **post-quantum Stellar smart account** on testnet:
 deploy a `pq-account`, fund it, add an ML-DSA signer and pay from the account
 using only that signature. Available as command line scripts and as a small web
@@ -99,3 +101,13 @@ authorization is post-quantum. See [SECURITY.md](SECURITY.md).
 
 [CONTRIBUTING.md](CONTRIBUTING.md), backlog in [docs/wave-issues.md](docs/wave-issues.md).
 Apache-2.0.
+
+## Maintainers
+
+| GitHub |
+| --- |
+| [ndyugwu](https://github.com/ndyugwu) |
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=Lattice-Signer/latticesigner-demo)](https://github.com/Lattice-Signer/latticesigner-demo/graphs/contributors)
