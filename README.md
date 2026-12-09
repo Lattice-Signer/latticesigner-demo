@@ -21,7 +21,12 @@ and the resources a post-quantum signature costs.
   ML-DSA-44 signer and [paid with its signature](https://stellar.expert/explorer/testnet/tx/80b14c8fb467038650b63ca08d8af8942135d739ba1d03813ead5f95838e6b7d).
   That payment used 2,615,133 instructions with a resource fee of 20,740 stroops.
 - Run it again from the `ci` workflow with `testnet` ticked.
-- **Not tried:** the web page in a browser.
+- **Web page run in a browser** against testnet on 2026-12-08: deployed
+  [`CDQIPNDY…AGK6`](https://stellar.expert/explorer/testnet/contract/CDQIPNDY5JPXLLLY3TEEABXG56FVLIWN537FOXJDR4NKUFSJBFLXAGK6),
+  added an ML-DSA-44 signer and
+  [paid with its signature](https://stellar.expert/explorer/testnet/tx/32d0ecac3c9fa6825895a11ea8c6938e7fda8d589fc6cf6c9c671c9ce253e372).
+  Transactions are bounded by ledger number, so a computer clock behind the network no longer makes
+  them expire (that failed before the fix with `txTOO_LATE`).
 - Native XLM only, one account type (`pq-account`).
 
 ## Install

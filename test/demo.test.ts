@@ -42,6 +42,27 @@ describe("output", () => {
     );
   });
 
+  it("shortens long byte arguments", () => {
+    const account = Address.contract(Buffer.alloc(32, 1));
+    const entry = new xdr.SorobanAuthorizationEntry({
+      credentials: xdr.SorobanCredentials.sorobanCredentialsSourceAccount(),
+      rootInvocation: new xdr.SorobanAuthorizedInvocation({
+        function: xdr.SorobanAuthorizedFunction.sorobanAuthorizedFunctionTypeContractFn(
+          new xdr.InvokeContractArgs({
+            contractAddress: account.toScAddress(),
+            functionName: "add_signer",
+            args: [xdr.ScVal.scvU32(0), xdr.ScVal.scvBytes(Buffer.alloc(1312, 0xab))],
+          }),
+        ),
+        subInvocations: [],
+      }),
+    });
+    expect(describeEntry(entry)).toBe(
+      `authorized by the source account
+  ${account}.add_signer(0, <1312 bytes abababab…>)`,
+    );
+  });
+
   it("prints every resource", () => {
     const text = describeEstimate({
       instructions: 1,

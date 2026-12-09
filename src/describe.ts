@@ -1,12 +1,23 @@
 import { Address, scValToNative, type xdr } from "@stellar/stellar-sdk";
 import { entryAddress, type ResourceEstimate } from "latticesigner-sdk";
 
+/** Byte arguments such as a 1952-byte public key are shortened to their size and first bytes. */
+function describeArg(arg: xdr.ScVal): string {
+  if (arg.type === "scvBytes") {
+    // No Node `Buffer` here: this also runs in the web page.
+    const bytes = arg.bytes.toBytes();
+    const hex = (part: Uint8Array) => Array.from(part, (b) => b.toString(16).padStart(2, "0")).join("");
+    return bytes.length > 8 ? `<${bytes.length} bytes ${hex(bytes.subarray(0, 4))}…>` : `0x${hex(bytes)}`;
+  }
+  return String(scValToNative(arg));
+}
+
 function invocationLines(invocation: xdr.SorobanAuthorizedInvocation, depth: number): string[] {
   const fn = invocation.function;
   let line = fn.type as string;
   if (fn.type === "sorobanAuthorizedFunctionTypeContractFn") {
     const call = fn.contractFn;
-    const args = call.args.map((arg) => String(scValToNative(arg))).join(", ");
+    const args = call.args.map(describeArg).join(", ");
     line = `${Address.fromScAddress(call.contractAddress)}.${call.functionName}(${args})`;
   }
   return [

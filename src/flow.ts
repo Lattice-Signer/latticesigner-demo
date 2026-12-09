@@ -6,6 +6,7 @@ import {
   Operation,
   rpc,
   scValToNative,
+  TimeoutInfinite,
   TransactionBuilder,
   type Transaction,
   type xdr,
@@ -73,12 +74,15 @@ async function submit(ctx: Context, transaction: Transaction) {
 /** Sends an operation that needs only the fee payer's authorization. */
 async function sendAsFeePayer(ctx: Context, operation: xdr.Operation) {
   const source = await ctx.server.getAccount(ctx.feePayer.publicKey());
+  const { sequence } = await ctx.server.getLatestLedger();
+  // Bounded by ledger number, not by this computer's clock, which may be behind.
   const transaction = new TransactionBuilder(source, {
     fee: "100000",
     networkPassphrase: ctx.network.networkPassphrase,
   })
     .addOperation(operation)
-    .setTimeout(120)
+    .setTimeout(TimeoutInfinite)
+    .setLedgerbounds(0, sequence + 60)
     .build();
   return submit(ctx, await ctx.server.prepareTransaction(transaction));
 }
